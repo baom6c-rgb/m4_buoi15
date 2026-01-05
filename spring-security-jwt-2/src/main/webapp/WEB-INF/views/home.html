@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <style>
+        body { font-family: Arial; background: #e8f0fe; }
+        .box {
+            width: 500px; margin: 80px auto;
+            padding: 30px; background: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+        a {
+            display: inline-block; margin: 10px;
+            padding: 10px 20px;
+            background: #28a745; color: white;
+            text-decoration: none;
+        }
+        .admin { background: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🏠 Trang chủ</h2>
+
+    <p>
+        Xin chào:
+        <b sec:authentication="name"></b>
+    </p>
+
+    <p>
+        Quyền:
+        <b sec:authentication="authorities"></b>
+    </p>
+
+    <!-- Chỉ ADMIN mới thấy -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin}" class="admin">Trang Admin</a>
+    </div>
+
+    <a th:href="@{/logout}">Đăng xuất</a>
+</div>
+
+</body>
+</html>
